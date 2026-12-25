@@ -20,6 +20,7 @@ Shell / Textual workspace
 - `core.py`: operation allowlist, timeout/error behavior, redaction, demo fixtures and local preview arithmetic.
 - `adapter.py`: only this API family's endpoint and header mapping.
 - `tui.py`: Textual screens and threaded fetches. No request is made on mount.
+- `scripts/session.py`: optional hidden entry of existing tokens into one process; no session creation or persistence.
 - `tests/`: mocked transport contracts, negative paths, demo isolation and headless terminal interaction.
 
 Both repositories are independently installable. Their small presentation/transport scaffolds initially share a design, copied into each project; neither imports the other or KuberaOS. Fixes to common behavior must be ported and tested in both until a shared library is justified. This duplication is documented rather than hidden behind a missing local dependency.

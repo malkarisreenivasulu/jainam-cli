@@ -22,7 +22,7 @@ async def capture():
                 await app.workers.wait_for_complete()
             await pilot.pause(0.2)
             screenshot = app.export_screenshot(title='Jainam CLI · Synthetic demo')
-            (root / (pane + '.svg')).write_text('\n'.join(line.rstrip() for line in screenshot.splitlines()) + '\n')
+            (root / (pane + '.svg')).write_text('\n'.join(line.rstrip() for line in screenshot.splitlines()) + '\n', encoding='utf-8')
 
 if __name__ == '__main__':
     asyncio.run(capture())

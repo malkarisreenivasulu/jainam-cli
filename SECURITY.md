@@ -7,3 +7,5 @@ Known credential keys and configured token values are redacted in successful bro
 Never commit tokens, real `.env` files or account exports. If a session leaks, revoke/renew it through your broker; this CLI has no revoke command. Report security defects without attaching real credentials. Avoid public issues containing customer/account details.
 
 The project has no account execution endpoints. A future trading layer requires separately documented approval, limits and failure-path testing; adding a confirmation flag alone would not provide adequate execution safety.
+
+The optional `scripts/session.py` helper reads existing session tokens with hidden entry, passes them only to its current process and does not write them to a file or export them into the parent shell. It does not collect passwords or perform broker sign-in. Avoid running it through a pipe when values are missing.

@@ -10,27 +10,29 @@ Move between an interactive workspace and scriptable commands, inspect account s
 
 ![Actual terminal workspace running synthetic demo data](docs/screenshots/overview.svg)
 
-## Try it in two minutes
+## Start here
 
-Python 3.11 or newer is required. From this repository:
+**Follow the [step-by-step first-run guide](docs/START_HERE.md)** for prerequisites, expected results, all six screens, exports and connecting your own session.
+
+For a fresh macOS/Linux setup with Python 3.11+ and Git installed:
 
 ```bash
+git clone https://github.com/malkarisreenivasulu/jainam-cli.git
+cd jainam-cli
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install .
 jainam-cli --demo
 ```
 
-On Windows, use `py -3 -m venv .venv` and `.venv\Scripts\Activate.ps1` in place of the first two commands. [Full installation guide](docs/INSTALL.md).
+Already cloned it? Start at the virtual-environment step in your existing folder. [Windows installation and recovery](docs/INSTALL.md) have their own instructions. No GitHub account is required for the public clone.
+
+The offline tour needs no broker credentials. Choose **Profile** to display the first result. Press **1–6** to change workspaces, **Tab** to move focus, **Enter** to activate and **q** to quit. Leave a text input with **Tab** before using workspace keys or **q**.
 
 ```bash
 jainam-cli --demo --json holdings
 jainam-cli --demo --format csv positions
-jainam-cli --demo search DEMO
-jainam-cli order-preview --instrument DEMO-EQUITY --quantity 10 --price 105.25
 ```
-
-Use number keys **1–6** to switch workspaces, **Tab** to move focus, **Enter** to activate and **q** to quit. When editing a search field, number keys enter text; click a workspace tab or leave the field before using shortcuts.
 
 ## What works
 
@@ -44,19 +46,22 @@ Use number keys **1–6** to switch workspaces, **Tab** to move focus, **Enter**
 
 ## Connect your broker
 
-The CLI consumes an existing broker-approved session; it does not collect your password, create a session, read KuberaOS secrets or start cron jobs. Set the variables described in [configuration](docs/CONFIGURATION.md), then:
+Have a current broker-approved session? From this repository, use the private token-entry helper:
 
 ```bash
-jainam-cli doctor
-jainam-cli --json profile
+python scripts/session.py -- --json profile
 ```
 
-`doctor` checks local configuration presence only. A successful profile request checks that account endpoint at that moment. Neither proves market-data entitlement or exchange data freshness. JSON retains broker payload shapes inside `data`; demo fixtures are simplified teaching examples.
+The helper hides token entry and keeps it in one process. It does not load `.env`, generate sessions or save credentials. If you have only app keys or a rejected session, follow [session setup and renewal](docs/SESSIONS.md) first. The [configuration guide](docs/CONFIGURATION.md) explains each prompt, service and verification step.
+
+`doctor` checks variable presence; a successful broker read checks access at that moment. Neither establishes exchange freshness. [See the actual validation record](docs/VALIDATION.md).
 
 ## Documentation
 
 | I want to… | Read |
 | --- | --- |
+| Complete the guided first run | [Start here](docs/START_HERE.md) |
+| Obtain or renew the correct session | [Sessions](docs/SESSIONS.md) |
 | Install on macOS, Linux or Windows | [Installation](docs/INSTALL.md) |
 | Connect the correct API and session | [Configuration](docs/CONFIGURATION.md) |
 | Understand every screen and key | [Screen walkthrough](docs/SCREENS.md) |
@@ -71,6 +76,6 @@ Companion project: [symphony-xts-cli](https://github.com/malkarisreenivasulu/sym
 
 ## Boundaries
 
-This release has no order placement, modification, cancellation or square-off transport. `order-preview` is an estimate, not a broker request, paper fill, margin check or risk approval. SELL may open a short position. No user session or order was activated during development. Read [security guidance](SECURITY.md) before sharing account output.
+This release has no order placement, modification, cancellation or square-off transport. `order-preview` is an estimate, not a broker request, paper fill, margin check or risk approval. SELL may open a short position. No orders were placed during development. Broker connection checks and their limits are recorded in the validation guide. Read [security guidance](SECURITY.md) before sharing account output.
 
 MIT licensed. Built for developers and traders who want direct, scriptable access to their broker data.

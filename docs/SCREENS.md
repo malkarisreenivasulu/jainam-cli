@@ -1,5 +1,7 @@
 # Screen-by-screen walkthrough
 
+[First-run walkthrough](START_HERE.md) · [Connect a session](CONFIGURATION.md) · [Troubleshooting](TROUBLESHOOTING.md)
+
 The six-screen walkthrough below uses synthetic fixtures. Broker-backed captures are documented separately under connection validation. Run `jainam-cli --demo` to reproduce the experience.
 
 ## Keyboard and layout
@@ -14,7 +16,7 @@ The header identifies the project and mode. The status band remains visible on e
 | q | Exit the workspace |
 | Mouse click | Select a tab or button; focus an input |
 
-While typing in an input, number keys enter text. Leave the input or click a tab to switch workspaces. Resize your terminal if labels are clipped. This version has fixed panels, not draggable or maximizable panes.
+While typing in an input, number keys and q enter text. Press Tab to leave the input before using workspace/quit shortcuts, or click a workspace tab. Resize your terminal if labels are clipped. This version has fixed panels, not draggable or maximizable panes.
 
 ## 1 · Overview
 

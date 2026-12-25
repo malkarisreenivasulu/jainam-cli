@@ -1,41 +1,111 @@
-# Installation
+# Install Jainam CLI
 
-## Requirements
+[Start here](START_HERE.md) · [Documentation index](README.md)
 
-- Python 3.11+ with `venv` and `pip`; Git when installing from GitHub.
-- A terminal supporting Unicode. 120 columns × 38 rows is recommended for the workspace; 100 × 30 is a practical minimum.
-- Network access is needed to install dependencies and for broker requests. Demo commands require no broker or network after installation.
+## 1. Check the tools you need
 
-## macOS and Linux
+Open Terminal on macOS/Linux or PowerShell on Windows. Paste commands without the surrounding Markdown fences; do not type a `$` or `>` prompt.
+
+macOS/Linux:
 
 ```bash
-gh repo clone malkarisreenivasulu/jainam-cli
+python3 --version
+git --version
+```
+
+Windows PowerShell:
+
+```powershell
+py -3 --version
+git --version
+```
+
+**Check:** Python must report **3.11 or newer**. If a command is missing, install [Python](https://www.python.org/downloads/) or [Git](https://git-scm.com/downloads), reopen your terminal, and check again. GitHub CLI and a GitHub account are not required to download this public repository.
+
+Use a Unicode-capable terminal. A window about **120 columns × 38 rows** is recommended; enlarge it if tabs or buttons are clipped. The shell commands also work without the full-screen interface.
+
+## 2. Download and install
+
+Run these commands from the folder where you want to keep the project. If you already cloned this repository, open that existing folder and begin at the virtual-environment step.
+
+### macOS / Linux
+
+```bash
+git clone https://github.com/malkarisreenivasulu/jainam-cli.git
 cd jainam-cli
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install .
 jainam-cli --version
-jainam-cli --demo doctor
-jainam-cli --demo
 ```
 
-`gh repo clone` works with private repositories when GitHub CLI is authenticated. For a public repository, ordinary `git clone https://github.com/malkarisreenivasulu/jainam-cli.git` also works. No PyPI release or prebuilt binary is published by this source checkout.
+**Check:** the final command prints `0.1.0`. The `(.venv)` prefix in your prompt means this terminal is using the project environment.
 
-## Windows PowerShell
+### Windows PowerShell
 
 ```powershell
-gh repo clone malkarisreenivasulu/jainam-cli
+git clone https://github.com/malkarisreenivasulu/jainam-cli.git
 cd jainam-cli
 py -3 -m venv .venv
 .venv\Scripts\Activate.ps1
 python -m pip install .
-jainam-cli --demo --json holdings
-jainam-cli --demo
+jainam-cli --version
 ```
 
-If PowerShell blocks activation, invoke `.venv\Scripts\python.exe -m jainam_cli --demo` directly. No machine-wide policy change is needed.
+**Check:** the final command prints `0.1.0`.
 
-## Developers
+If activation is blocked, use the environment's Python directly; no system-wide policy change is needed:
+
+```powershell
+.venv\Scripts\python.exe -m pip install .
+.venv\Scripts\python.exe -m jainam_cli --version
+.venv\Scripts\python.exe -m jainam_cli --demo
+```
+
+Use `.venv\Scripts\python.exe` wherever a later guide says `python` if you continue without activation.
+
+## 3. Confirm that the installation works
+
+```bash
+jainam-cli --demo --json holdings
+```
+
+**Check:** stdout contains JSON with `"source": "demo"`, `"freshness": "synthetic"` and the symbol `DEMO-EQUITY`. This confirms software installation; it does not test a broker session.
+
+Next, follow [your first ten minutes](START_HERE.md). Broker credentials are not required for that walkthrough.
+
+## 4. Return another day
+
+Open your cloned project folder in a terminal, then reactivate its environment:
+
+| Platform | Command from the project folder |
+| --- | --- |
+| macOS / Linux | `source .venv/bin/activate` |
+| Windows PowerShell | `.venv\Scripts\Activate.ps1` |
+
+Then run `jainam-cli --version`. If the command is not found, try `python -m jainam_cli --version` in the same environment. Virtual-environment activation and privately entered session tokens are different things: activating the environment does not log in to your broker.
+
+## 5. Update or uninstall
+
+To update a Git checkout, review the changes you intend to install, then run:
+
+```bash
+git pull --ff-only
+python -m pip install .
+jainam-cli --version
+```
+
+If Git reports local changes or a conflict, resolve that before updating; do not discard your work to follow this guide. Pin a reviewed commit or tag when repeatability matters. There is no binary installer, self-updater or PyPI release in this project yet.
+
+To uninstall from the active environment:
+
+```bash
+python -m pip uninstall jainam-cli
+```
+
+Your clone and any files you exported remain on disk. The CLI does not create a persistent broker-session cache.
+
+## Developer installation
 
 ```bash
 python -m pip install -e '.[dev]'
@@ -43,14 +113,4 @@ python -m pytest -q
 python -m build
 ```
 
-The GitHub Actions workflow exercises Python on Linux, macOS and Windows. A configured workflow is not evidence that all remote jobs have passed; inspect the repository Actions tab.
-
-## Upgrade and uninstall
-
-After reviewing an upstream change, run `git pull --ff-only` followed by `python -m pip install .`. Pin a reviewed Git commit or release tag for repeatable environments. This release has no network installer or self-updater.
-
-```bash
-python -m pip uninstall jainam-cli
-```
-
-The application does not persist broker sessions, account data or terminal logs. Your environment variables and manually redirected export files remain your responsibility.
+This is optional for users. See [contributing](../CONTRIBUTING.md) and [validation](VALIDATION.md) for test scope and platform checks.

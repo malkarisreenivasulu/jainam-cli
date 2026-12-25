@@ -1,14 +1,17 @@
-# Documentation map
+# Jainam CLI documentation
 
-Start with [installation](INSTALL.md), run `jainam-cli --demo`, then follow [the six screens](SCREENS.md).
+**New here? Follow [your first ten minutes](START_HERE.md).** It starts with installation checks and ends at a verified read-only command, with expected results and recovery links at each stage.
 
-1. [Install and verify](INSTALL.md)
-2. [Configure the broker session](CONFIGURATION.md)
-3. [Screen-by-screen walkthrough](SCREENS.md)
-4. [Command reference](COMMANDS.md)
-5. [Five-minute demonstration](DEMO.md)
-6. [Product roadmap](RESEARCH.md)
-7. [API contracts and architecture](ARCHITECTURE.md)
-8. [Troubleshooting](TROUBLESHOOTING.md)
+| Stage | Guide | Finish when… |
+| --- | --- | --- |
+| 1 | [Install](INSTALL.md) | Version and offline holdings work |
+| 2 | [First ten minutes](START_HERE.md) | You can navigate, quit and export |
+| 3 | [Understand sessions](SESSIONS.md) | You know which broker-issued token is required |
+| 4 | [Connect](CONFIGURATION.md) | A source-specific read returns source: broker |
+| 5 | [Explore screens](SCREENS.md) | You understand the controls and data labels |
+| 6 | [Use shell commands](COMMANDS.md) | You can choose flags, output formats and exit handling |
+| 7 | [Fix a problem](TROUBLESHOOTING.md) | You can distinguish setup, session and network failures |
 
-Screenshots are generated from the actual application in synthetic demo mode, not design mockups. Source data and broker outputs are described separately throughout the guides.
+For presentations, use the [five-minute walkthrough](DEMO.md). For implementation details, see [architecture](ARCHITECTURE.md), [validation](VALIDATION.md), [contributing](../CONTRIBUTING.md) and the [product roadmap](RESEARCH.md).
+
+The six-screen teaching tour uses clearly marked synthetic data. Any broker-sourced screenshot is labelled separately with its verification limits. A documentation image is not proof of a currently valid session on your machine.

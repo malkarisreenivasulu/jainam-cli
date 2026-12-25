@@ -11,8 +11,8 @@ from .adapter import Adapter, JainamService
 from .core import CLIError, Service, preview
 
 def parser():
-    p = argparse.ArgumentParser(description=Adapter.description,
-        epilog='No command opens the terminal workspace. Use --demo to explore offline. Live order submission is unavailable.')
+    p = argparse.ArgumentParser(prog='jainam-cli', description=Adapter.description,
+        epilog='Run without a subcommand to open the terminal workspace. Use --demo to explore offline. Live order submission is unavailable.')
     p.add_argument('--version', action='version', version=__version__)
     p.add_argument('--demo', action='store_true', help='Use clearly marked synthetic data; never contacts a broker')
     p.add_argument('--format', choices=['table', 'json', 'csv'], default='table', help='Output format; JSON is the stable scripting contract')
@@ -23,16 +23,16 @@ def parser():
     sub.add_parser('tui', help='Open the interactive terminal workspace')
     for name in ['profile', 'funds', 'holdings', 'positions', 'orders', 'trades']:
         sub.add_parser(name, help=f'Read {name} from the broker (or demo fixtures)')
-    s = sub.add_parser('search', help='Search instruments; Jainam uses an explicitly supplied local contract JSON')
+    s = sub.add_parser('search', help='Search an explicitly supplied local contract JSON file')
     s.add_argument('query')
     for name in ['quote', 'depth', 'candles']:
         s = sub.add_parser(name, help=f'Read {name}; availability depends on the broker API')
-        s.add_argument('--exchange', required=True, help='XTS numeric segment, e.g. 1; Jainam name, e.g. NSE')
+        s.add_argument('--exchange', required=True, help='Broker exchange name, for example NSE or NFO')
         s.add_argument('--instrument', required=True, help='Verified broker instrument identifier; no symbol guessing')
         if name == 'candles':
-            s.add_argument('--start', required=True, help='XTS broker datetime string; Jainam epoch milliseconds')
+            s.add_argument('--start', required=True, help='Start time as epoch milliseconds')
             s.add_argument('--end', required=True)
-            s.add_argument('--interval', default='60', help='XTS compression seconds; Jainam resolution value')
+            s.add_argument('--interval', default='60', help='Broker-supported resolution value; default: 60')
     s = sub.add_parser('order-preview', help='Calculate a local LIMIT ticket estimate; never sends an order')
     s.add_argument('--instrument', required=True)
     s.add_argument('--quantity', required=True)

@@ -57,7 +57,7 @@ async def capture(output, query, account=False):
             await app.workers.wait_for_complete()
             await pilot.pause(0.2)
             screenshot = app.export_screenshot(title=Adapter.name + ' · Broker connection')
-            (output / (pane + '.svg')).write_text('\n'.join(line.rstrip() for line in screenshot.splitlines()) + '\n')
+            (output / (pane + '.svg')).write_text('\n'.join(line.rstrip() for line in screenshot.splitlines()) + '\n', encoding='utf-8')
 
 
 def main():

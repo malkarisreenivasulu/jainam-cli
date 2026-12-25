@@ -20,7 +20,7 @@ Press **2**, type `DEMO`, then choose **Search**. Explain exchange and instrumen
 
 ## 1:50 · Portfolio
 
-Leave the input and select **3**. Choose **Holdings** and then **Positions**. Explain snapshot values, quantity, average cost and the difference between realized and unrealized P&L. This release reports source data and does not calculate a reconciled portfolio return.
+Press Tab to leave the input, then select **3**. Choose **Holdings** and then **Positions**. Explain snapshot values, quantity, average cost and the difference between realized and unrealized P&L. This release reports source data and does not calculate a reconciled portfolio return.
 
 ## 2:30 · Orders and diagnostics
 
@@ -28,7 +28,7 @@ Select **4**, then **Order book**. The sample is cancelled; no order was sent. S
 
 ## 3:10 · Shell workflows
 
-Quit the workspace and run:
+Press Tab first if a text input is focused, then q to quit the workspace. At the shell, run:
 
 ```bash
 jainam-cli --demo --json holdings
