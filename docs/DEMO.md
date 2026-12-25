@@ -1,6 +1,6 @@
 # Five-minute demonstration
 
-This script adapts the supplied Kite demonstration transcript into a reproducible walkthrough of this release. Keep demo mode visible in every capture. It makes no production or performance claim.
+A five-minute tour of Jainam CLI: explore the workspace, inspect account snapshots, export structured data and review a local ticket estimate. Keep demo mode visible in every capture so viewers can distinguish synthetic examples from broker data.
 
 ## 0:00 · Launch
 
@@ -48,4 +48,4 @@ Explain exact decimal gross value and `submitted: false`. The preview does not v
 
 ## 4:45 · Next steps
 
-Show the [screen guide](SCREENS.md), [configuration](CONFIGURATION.md) and [feature comparison](RESEARCH.md). Explain that streams, charts, option chains, live trading and investment-product features need additional implementation. This is an initial broker CLI release, not a drop-in replacement for all Kite functionality.
+Show the [screen guide](SCREENS.md), [configuration](CONFIGURATION.md) and [product roadmap](RESEARCH.md). Close with the next workflow: configure an approved broker session, verify profile access and build a read-only export pipeline. Identify planned features clearly: streaming, charts, option chains, live execution and investment-product APIs are not available in this release.

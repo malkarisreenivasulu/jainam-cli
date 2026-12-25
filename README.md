@@ -4,7 +4,9 @@
 
 Read account snapshots, inspect your portfolio and order books, export broker data, and explore a complete offline demo. Built by Sreenivasulu Malkari. Independent community software; not an official broker product.
 
-**Version 0.1.0 · initial read-only release.** This is a working foundation inspired by Kite CLI, not feature parity or a claim of superiority. Streaming, charts, option chains and live execution remain unimplemented. [See the feature comparison](docs/RESEARCH.md).
+**Your broker. Your terminal. Your workflow.**
+
+Move between an interactive workspace and scriptable commands, inspect account snapshots, and turn broker responses into structured data for your own tools. **Version 0.1.0** focuses on read-only account access, transparent data provenance and offline exploration. [Explore the product roadmap](docs/RESEARCH.md).
 
 ![Actual terminal workspace running synthetic demo data](docs/screenshots/overview.svg)
 
@@ -60,7 +62,7 @@ jainam-cli --json profile
 | Understand every screen and key | [Screen walkthrough](docs/SCREENS.md) |
 | Find commands, flags and exit codes | [Command reference](docs/COMMANDS.md) |
 | Follow a narrated demonstration | [Demo script](docs/DEMO.md) |
-| Understand the Kite comparison and remaining work | [Research and roadmap](docs/RESEARCH.md) |
+| Explore capabilities and planned features | [Product roadmap](docs/RESEARCH.md) |
 | Check endpoint mappings and data contracts | [API and architecture](docs/ARCHITECTURE.md) |
 | Resolve setup, API or terminal failures | [Troubleshooting](docs/TROUBLESHOOTING.md) |
 | Contribute or run tests | [Contributing](CONTRIBUTING.md) |
@@ -71,4 +73,4 @@ Companion project: [symphony-xts-cli](https://github.com/malkarisreenivasulu/sym
 
 This release has no order placement, modification, cancellation or square-off transport. `order-preview` is an estimate, not a broker request, paper fill, margin check or risk approval. SELL may open a short position. No user session or order was activated during development. Read [security guidance](SECURITY.md) before sharing account output.
 
-MIT licensed. The project is independently implemented; no Kite source or screenshots are bundled.
+MIT licensed. Built for developers and traders who want direct, scriptable access to their broker data.

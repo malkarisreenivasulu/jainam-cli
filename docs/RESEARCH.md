@@ -1,55 +1,58 @@
-# Kite CLI research and product plan
+# Jainam CLI product roadmap
 
-Reviewed 25 December 2026 using the supplied article, repository, install guide and pasted demonstration transcript. This is a capability comparison, not a speed, reliability or usability benchmark.
+## Built around your terminal workflow
 
-## What the reference demonstrates
+Jainam CLI brings account inspection, broker data and shell scripting into one keyboard-driven workspace. The product focuses on clear outputs, explicit data sources and tools that fit into a developer’s existing environment.
 
-The supplied demo presents two complementary ways to work: a full-screen keyboard workspace and independent commands for shell pipelines. It groups market monitoring, portfolio and orders into task workspaces and explains installation, authentication, JSON extraction and order confirmation. Those are useful design principles. Six screens alone do not establish equivalence: their actual content matters.
+## Available in version 0.1.0
 
-Sources:
+| Workflow | Available today |
+| --- | --- |
+| Interactive workspace | Six task-focused screens with keyboard navigation |
+| Account overview | Profile and funds snapshots |
+| Portfolio inspection | Holdings and positions |
+| Order visibility | Read-only order and trade books |
+| Instrument and market data | Local contract-master search and historical candle queries through Jainam ProTrade Open API v2. |
+| Automation-friendly exports | JSON envelopes and CSV with source metadata |
+| Offline exploration | Synthetic demo fixtures without broker connectivity |
+| Configuration checks | Variable-presence diagnostics without revealing values |
+| Local ticket estimates | Decimal-accurate LIMIT price and quantity arithmetic |
+| Learning and onboarding | Screen walkthroughs, generated command help and a guided demonstration |
 
-- [Zerodha introduction](https://zerodha.com/z-connect/featured/introducing-kite-cli)
-- [Official Kite CLI repository](https://github.com/zerodha/kite-cli)
-- [Official installation guide](https://github.com/zerodha/kite-cli/blob/main/docs/INSTALL.md)
-- [Official generated command reference](https://github.com/zerodha/kite-cli/blob/main/docs/CLI_REFERENCE.md)
-- User-provided demo transcript, reviewed locally; no transcript or soundtrack is redistributed.
+## Product principles
 
-## Capability matrix
+**Make provenance visible.** Every data response identifies its source and retrieval time. Broker freshness stays explicitly unverified until exchange timestamps can be validated.
 
-| Area | Kite reference | This release |
-| --- | --- | --- |
-| Terminal + shell workflows | Full-screen workspace and independent commands | Both implemented |
-| Six workspaces | Overview, Trading, Portfolio, Option Chain, Orders, IPO/Bids | Overview, Markets, Portfolio, Orders, Diagnostics, Guide; contents differ |
-| Installation | Prebuilt binaries, checksum-verified installers | Python source install; no binary distribution |
-| Broker sign-in | Integrated broker sign-in | Existing broker session via environment; no integrated login |
-| Market prices and depth | Streaming quotes and market depth | Not implemented; ProTrade requires a feed adapter |
-| Charts and indicators | Candlesticks, overlays and technical indicators | History request only; raw broker payload |
-| Option chains | Interactive chain and underlying charts | Not implemented |
-| Portfolio and order books | Account and portfolio monitoring | Read-only snapshots |
-| Execution | Place, modify, cancel, preview and confirmation | Local arithmetic preview only; no execution transport |
-| GTT, alerts, baskets | Available in reference | Not implemented |
-| IPOs, bids and mutual funds | Available in reference | Not implemented; broker parity unverified |
-| Themes and layout editing | Multiple themes, resizable panes | One theme, fixed pane layout |
-| Export | JSON and shell pipelines | JSON and CSV; source and freshness metadata |
-| Diagnostics | Configuration/session checks | Local presence only; validity not claimed |
-| Offline teaching experience | Not assessed | Synthetic fixtures and actual screenshot walkthroughs |
+**Work in the shell and the workspace.** Use the terminal interface for exploration and individual commands for scripts and exports. JSON is the stable scripting contract.
 
-## Improvements targeted here
+**Respect broker differences.** Service URLs, sessions, endpoint contracts and instrument identifiers belong to the configured API. Separate adapters keep those boundaries explicit.
 
-Make data provenance visible, keep demo mode unmistakable, provide portable source installs, explain each actual screen, preserve useful machine-readable error codes, and make broker differences explicit. These are implemented design choices, not evidence that this release is generally better than Kite.
+**Make onboarding reproducible.** Offline examples, actual screen captures and documented error behavior let users learn before connecting an account.
 
-## Delivery and future milestones
+## Planned development
 
-**Delivered:** two independent installable projects, separate adapters, six real screens, demo mode, read-only books, history/search, JSON/CSV, local preview, error handling, regression tests, screenshots, install/configuration/reference/demo documentation and a cross-platform CI workflow.
+### Connected data validation
 
-**Next: connected read-only validation.** Test with an authorized session and current entitlements. Capture sanitized response contracts and confirm broker-specific history formats. No production endpoint was contacted with account credentials during development.
+Validate current broker response contracts using an authorized session. Confirm entitlements, session expiry behavior, history formats and exchange timestamps. Current transport tests use mocked responses; production connectivity has not been verified for this release.
 
-**Then: market workspace.** Add broker-specific WebSocket session/subscription adapters, reconnect and stale-feed handling, current contract-master refresh, normalized candles, charts and option-chain discovery with supported Greeks clearly identified.
+### Market workspace
 
-**Then: manual execution, only after scope approval.** Define account, segments, instruments, exposure and loss limits, session hours and shutdown rules. Implement preview/confirm, idempotency, own-order reconciliation and failure-path tests in a separate layer. No strategy, cron or live launch is authorized by this roadmap.
+Add broker-specific WebSocket adapters, reconnect handling and stale-feed detection. Introduce current contract-master refresh, normalized candles, terminal charts and option-chain discovery. Indicators and calculated fields must identify their source and assumptions.
 
-**Later: distribution and polish.** Signed/checksummed platform packages, accessibility review, terminal resizing tests, performance measurements, themes and versioned documentation.
+### Workspace customization
 
-## API source distinction
+Extend watchlists, panel layouts, theme selection and keyboard workflows. Evaluate readability, resizing and accessibility across supported terminals with reproducible usability checks.
 
-Jainam ProTrade Open API v2 and Jainam Symphony XTS are different products. This repository implements ProTrade; its companion repository implements XTS, including Jainam-hosted XTS when configured. Never reuse session tokens or assume identifiers are interchangeable.
+### Separately approved manual execution
+
+Any future execution layer requires explicit account and instrument scope, exposure and loss limits, trading hours and shutdown behavior. Add request previews, deliberate confirmation, duplicate-request protection and order reconciliation with failure-path tests. No live order transport is available today.
+
+### Distribution
+
+Prepare versioned documentation and platform packages with release integrity checks. Publish measured performance and compatibility results as those checks become available.
+
+## Current boundaries
+
+The workspace uses snapshots rather than streaming data. Charts, technical indicators, option chains, live order submission, modification, cancellation, alerts, IPOs and mutual-fund APIs are not implemented. Local previews are estimates, not broker validation or execution approval.
+
+These planned features describe product direction, not a release date or a promise of availability. See [API and architecture](ARCHITECTURE.md) for implemented endpoint mappings and [validation](VALIDATION.md) for test evidence.
