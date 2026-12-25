@@ -163,3 +163,32 @@ async def test_search_input_keeps_number_keys():
         await pilot.press('3')
         assert app.query_one('#query', Input).value == '3'
         assert app.query_one(TabbedContent).active == 'markets'
+
+
+def test_broker_table_unwraps_records_without_changing_json():
+    from jainam_cli.cli import table_for
+    payload = {'type': 'success', 'result': [{'Name': 'EXAMPLE', 'ExchangeInstrumentID': 123}]}
+    table = table_for(payload)
+    assert [column.header for column in table.columns] == ['Name', 'ExchangeInstrumentID']
+    assert table.row_count == 1
+    assert payload['result'][0]['Name'] == 'EXAMPLE'
+
+def test_broker_table_bounds_large_instrument_results():
+    from jainam_cli.cli import table_for
+    rows = [{'Name': 'EXAMPLE', **{f'field_{i}': i for i in range(20)}} for _ in range(60)]
+    table = table_for({'result': rows})
+    assert table.row_count == 50
+    assert len(table.columns) == 8
+    assert '50/60' in table.caption
+    assert len(rows) == 60
+
+
+def test_public_screenshot_hides_nested_account_values():
+    import runpy
+    from pathlib import Path
+    script = Path(__file__).resolve().parents[1] / 'scripts/capture_broker_screens.py'
+    hide = runpy.run_path(str(script))['hide_account_values']
+    raw = {'result': [{'clientID': 'private-id', 'balance': 123.45, 'active': True}]}
+    safe = hide(raw)
+    assert safe == {'result': [{'clientID': '[private]', 'balance': '[private]', 'active': '[private]'}]}
+    assert raw['result'][0]['balance'] == 123.45

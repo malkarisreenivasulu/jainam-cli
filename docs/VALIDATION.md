@@ -1,13 +1,24 @@
 # Validation record
 
-Local validation on 25 December 2026 using Python 3.12 on macOS:
+## Local software checks
 
-- `59` automated tests passed with `python -m pytest -q`.
-- Built both a source archive and a wheel with `python -m build`.
-- Installed the wheel into a separate target directory and ran demo holdings independently of the checkout.
-- Captured six actual Textual screens in offline demo mode.
-- Verified relative Markdown links in the README and documentation.
+On 25 December 2026 using Python 3.12 on macOS:
 
-Tests cover demo network isolation, account request paths and headers, HTTP/session/rate-limit failures, timeout and malformed-response handling, configured credential redaction, decimal previews and invalid quantities, JSON/CSV output, unavailable live commands, broker-specific data operations, keyboard navigation after button clicks and numeric search input.
+- `62` automated tests passed with `python -m pytest -q`.
+- Both source-archive and wheel packaging were validated for the initial release.
+- The installed wheel ran demo holdings independently of the source checkout.
+- Six offline teaching screens were captured from the actual Textual application.
+- The initial GitHub Actions run passed on Linux, macOS and Windows.
 
-No real broker login, account read, streaming connection or order operation was performed. Mocked request-contract coverage is not live integration verification. The GitHub Actions workflow adds Linux, macOS and Windows checks; inspect Actions for their current status.
+Tests cover request contracts, session and HTTP failures, network timeouts, malformed responses, credential redaction, decimal previews, export formats, keyboard navigation, large broker-table rendering and account-value masking for screenshots.
+
+## Broker connection checks
+
+- The configured ProTrade session was rejected by the broker.
+- The saved authorization-code exchange returned Invalid auth code.
+- Browser sign-in did not produce a new account session. Successful profile, portfolio and book reads remain unverified.
+- No successful account screenshot is published as broker-verified data.
+
+The applications were also launched in separate Terminal windows on the development Mac. Broker tokens and raw account responses stay outside the repositories. No order placement, modification, cancellation or scheduler operation was performed.
+
+Retrieval time is not exchange time. A successful Marketdata request does not validate an Interactive session, and no check establishes exchange freshness. See Actions for the current commit's cross-platform checks.

@@ -1,6 +1,6 @@
 # Screen-by-screen walkthrough
 
-All images below are captured from the actual application with synthetic fixtures. They are not live account screenshots. Run `jainam-cli --demo` to reproduce the experience.
+The six-screen walkthrough below uses synthetic fixtures. Broker-backed captures are documented separately under connection validation. Run `jainam-cli --demo` to reproduce the experience.
 
 ## Keyboard and layout
 
@@ -72,3 +72,7 @@ python scripts/capture_screens.py
 ```
 
 The script starts only demo mode and writes SVG images to `docs/screenshots/`. No account access is needed.
+
+## Capture broker-backed screens
+
+With your own session variables configured, run `python scripts/capture_broker_screens.py`. XTS searches the broker; Jainam searches the explicitly configured local contract master. `--account` also queries account screens and masks scalar account values. Review every capture before publishing. A failed request remains an error screen; the script never substitutes demo data.

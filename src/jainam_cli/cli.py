@@ -50,13 +50,27 @@ def capabilities():
                             'technical_indicators', 'GTT', 'IPOs', 'mutual_funds', 'auto_upgrade']}
 
 def table_for(data):
+    # Broker envelopes are preserved in JSON; human-facing tables show their records.
+    if isinstance(data, dict) and 'result' in data:
+        data = data['result']
+    if isinstance(data, dict) and len(data) == 1:
+        value = next(iter(data.values()))
+        if isinstance(value, list):
+            data = value
     table = Table(show_header=True, expand=True)
     if isinstance(data, list) and data and all(isinstance(r, dict) for r in data):
         columns = list(dict.fromkeys(k for row in data for k in row))
+        total_columns, total_rows = len(columns), len(data)
+        priority = ['ExchangeSegment', 'ExchangeInstrumentID', 'Name', 'DisplayName', 'Series', 'LotSize']
+        if len(columns) > 8:
+            columns = ([key for key in priority if key in columns] +
+                       [key for key in columns if key not in priority])[:8]
         for key in columns:
-            table.add_column(str(key))
-        for row in data:
+            table.add_column(str(key), overflow='ellipsis', max_width=36)
+        for row in data[:50]:
             table.add_row(*(cell(row.get(k, '')) for k in columns))
+        if total_rows > 50 or total_columns > len(columns):
+            table.caption = f'Showing {min(total_rows, 50)}/{total_rows} rows and {len(columns)}/{total_columns} fields. Use --json for complete data.'
     else:
         table.add_column('Field')
         table.add_column('Value')
